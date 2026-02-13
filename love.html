@@ -1,0 +1,254 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For My Love 💖</title>
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #ff758c, #ff7eb3);
+        overflow-x: hidden;
+        text-align: center;
+        color: white;
+      }
+
+      .container {
+        margin-top: 60px; /* reduced */
+      }
+
+      input {
+        padding: 10px;
+        border: none;
+        border-radius: 20px;
+        width: 250px;
+        text-align: center;
+      }
+
+      button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        margin: 10px;
+        font-size: 16px;
+      }
+
+      .yes {
+        background: #00ff99;
+        color: black;
+      }
+      .no {
+        background: #ff4d4d;
+        color: white;
+      }
+
+      .final-img {
+        width: 200px;
+        border-radius: 20px;
+        margin-top: 10px;
+      }
+
+      .ending-img {
+        width: 240px;
+        border-radius: 25px;
+        margin-top: 25px; /* reduced */
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+      }
+
+      /* Gifts */
+      .gift-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      .gift {
+        background: white;
+        color: black;
+        width: 100px;
+        height: 100px;
+        margin: 8px;
+        border-radius: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .quote-box {
+        margin-top: 15px;
+        font-size: 17px;
+        padding: 15px;
+        min-height: 60px;
+        line-height: 1.5;
+      }
+
+      /* PREMIUM PROPOSAL LETTER */
+      .proposal {
+        margin-top: 30px; /* reduced */
+        padding: 25px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 25px;
+        font-size: 18px;
+        line-height: 1.7;
+        white-space: pre-line;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        border: 2px solid rgba(255, 215, 0, 0.5);
+      }
+
+      /* Floating hearts */
+      .heart {
+        position: fixed;
+        bottom: -20px;
+        color: white;
+        animation: float 4s linear infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-110vh);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container" id="box">
+      <h2>Enter Your Beautiful Name 💕</h2>
+      <input type="text" id="loverName" placeholder="Type Your Name" />
+      <br />
+      <button onclick="startLove()">Start 💖</button>
+    </div>
+
+    <script>
+      let step = 0;
+      let loverName = "";
+      let yourName = "Praveen";
+
+      function startLove() {
+        loverName = document.getElementById("loverName").value;
+
+        if (loverName == "") {
+          alert("Please enter your name ❤️");
+          return;
+        }
+        nextStep();
+      }
+
+      function nextStep() {
+        step++;
+        const box = document.getElementById("box");
+
+        if (step == 1) {
+          box.innerHTML = `
+        <h2>${yourName} ❤️ ${loverName}</h2>
+        <p>You are my happiness 🌸</p>
+        <button onclick="nextStep()">Next</button>`;
+        } else if (step == 2) {
+          box.innerHTML = `
+        <h2>${loverName}, Will you stay with me forever? 💍</h2>
+        <button class="yes" onclick="yesLove()">Yes</button>
+        <button class="no" onclick="noLove()">No</button>`;
+        }
+      }
+
+      function yesLove() {
+        document.getElementById("box").innerHTML = `
+    <h2>${yourName} 💍 ${loverName}</h2>
+    <p>Forever Together 💖</p>
+    <img src="https://thumbs.dreamstime.com/b/sweet-cartoon-illustration-young-love-kiss-shared-chibi-couple-surrounded-happiness-355297516.jpg" class="final-img">
+
+    <h2 style="margin-top:20px;">🎁 5 Surprise Gifts For You 💖</h2>
+
+    <div class="gift-container">
+        <div class="gift" onclick="openGift(1)">Gift 1 🎁</div>
+        <div class="gift" onclick="openGift(2)">Gift 2 🎁</div>
+        <div class="gift" onclick="openGift(3)">Gift 3 🎁</div>
+        <div class="gift" onclick="openGift(4)">Gift 4 🎁</div>
+        <div class="gift" onclick="openGift(5)">Gift 5 🎁</div>
+    </div>
+
+    <div class="quote-box" id="quoteBox"></div>
+
+    <div class="proposal">
+        <div id="proposalText"></div>
+    </div>
+
+    <img src="https://i.pinimg.com/originals/88/9e/c1/889ec182fa9143c8441dac764c47bf39.jpg" class="ending-img">
+    `;
+
+        setTimeout(typeProposal, 400);
+      }
+
+      function typeProposal() {
+        const text = `My dear Meow 😻,
+
+From the moment you entered my life, everything changed beautifully.
+You are not just my love, you are my peace, my strength, and my forever happiness.
+Every smile of yours makes my world brighter and every hug feels like home.
+I promise to stand by you in every situation, in every dream, and in every tomorrow.
+With you, life feels magical and meaningful beyond words.
+I will love you more with each passing day.
+
+Happy Valentine’s Day Thangapulla 💙`;
+
+        let i = 0;
+        const speed = 35;
+
+        function typing() {
+          if (i < text.length) {
+            document.getElementById("proposalText").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+          }
+        }
+
+        typing();
+      }
+
+      function noLove() {
+        alert("No option disabled 😜 Try again!");
+      }
+
+      function openGift(num) {
+        const quotes = {
+          1: "You are my sunshine in every dark day. 🌞<br>I feel lucky to have you by my side.<br>Enjoy every beautiful moment with me ❤️",
+          2: "When I look at you,<br>I see my future and my happiness.<br>Let’s enjoy this love forever 💕",
+          3: "Every heartbeat whispers your name.<br>Every dream shows your smile.<br>Enjoy the magic of our love 💓",
+          4: "Life with you feels magical.<br>Every second becomes special.<br>Let’s enjoy every memory together ✨",
+          5: "No matter what happens,<br>I will always stand by you.<br>Enjoy this journey of love forever 💖",
+        };
+
+        document.getElementById("quoteBox").innerHTML = quotes[num];
+      }
+
+      /* floating hearts */
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+      }, 700);
+    </script>
+  </body>
+</html>
